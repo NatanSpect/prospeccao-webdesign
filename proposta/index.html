@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta Comercial — Webdesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --hero-bg: #071b26;
+  --hero-surface: #0d2a3a;
+  --hero-border: rgba(148, 210, 232, 0.16);
+  --ink: #0a1f2c;
+  --muted: #4b6575;
+  --line: #dbe7ee;
+  --accent: #e11d69;
+  --accent-hover: #be1256;
+  --accent-soft: rgba(225, 29, 105, 0.10);
+  --accent-ink: #c40f57;
+  --wa: #16a34a;
+  --wa-hover: #15803d;
+  --shadow-sm: 0 2px 8px rgba(7, 27, 38, 0.05);
+  --shadow-md: 0 14px 36px -12px rgba(7, 27, 38, 0.12);
+  --shadow-hi: 0 24px 48px -16px rgba(225, 29, 105, 0.22);
+  --win-bg: #103245;
+  --win-bar: #0c2635;
+  --win-blk: #295970;
+  --win-blk2: #194256;
+  --radius: 18px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #06151e;
+  --surface: #0b2230;
+  --surface-2: #102c3d;
+  --hero-bg: #041018;
+  --hero-surface: #0a202e;
+  --hero-border: rgba(148, 210, 232, 0.14);
+  --ink: #edf6fa;
+  --muted: #98b7c7;
+  --line: #183a4d;
+  --accent: #ff2e7e;
+  --accent-hover: #ff4f92;
+  --accent-soft: rgba(255, 46, 126, 0.15);
+  --accent-ink: #ff6ea5;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+  --shadow-hi: 0 24px 48px -16px rgba(255, 46, 126, 0.25);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, .price, .brand, .sig {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.05;
+  margin: 0 0 16px;
+  text-wrap: balance;
+  max-width: 18ch;
+  color: #fff;
+}
+h2 {
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.12;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+h3 { font-size: 21px; line-height: 1.2; margin: 0; }
+p { margin: 0 0 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; }
+.band { padding: clamp(44px, 6vw, 80px) max(5vw, 18px); }
+
+/* ---------- HERO ---------- */
+.hero {
+  background:
+    radial-gradient(900px 460px at 85% -10%, rgba(225, 29, 105, 0.22), transparent 60%),
+    radial-gradient(700px 420px at 10% 10%, rgba(56, 189, 248, 0.16), transparent 65%),
+    var(--hero-bg);
+  color: #edf6fa;
+  padding-top: clamp(22px, 3vw, 34px);
+  padding-bottom: clamp(44px, 6vw, 72px);
+  border-bottom: 1px solid var(--hero-border);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 4.5vw, 56px);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hero-border);
+}
+
+.brand-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand { font-weight: 700; font-size: 20px; color: #fff; display: flex; align-items: center; gap: 6px; }
+.brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.where {
+  color: #9cc0d1;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hero-border);
+}
+
+.top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ghost-btn {
+  appearance: none;
+  border: 1px solid var(--hero-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2f1f8;
+  font: 500 13px/1 "Inter", sans-serif;
+  padding: 9px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, transform 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.ghost-btn:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255,255,255,0.28); transform: translateY(-1px); }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff7eb0;
+  background: rgba(225, 29, 105, 0.14);
+  border: 1px solid rgba(255, 110, 165, 0.28);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero-lead {
+  font-size: clamp(17px, 2vw, 19px);
+  color: #b5d2df;
+  max-width: 56ch;
+  margin-bottom: 24px;
+}
+
+.hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: clamp(32px, 4.5vw, 52px); }
+
+.btn-primary, .btn-wa, .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 600 15px/1 "Inter", sans-serif;
+  padding: 13px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s, background 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 24px -8px rgba(225, 29, 105, 0.55);
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+.btn-wa {
+  background: var(--wa);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(22, 163, 74, 0.5);
+}
+.btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-outline:hover { background: var(--surface-2); border-color: var(--muted); }
+.hero .btn-outline { color: #e8f5fa; border-color: var(--hero-border); }
+.hero .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); }
+
+/* ---------- TRIO BROWSER MOCKUPS ---------- */
+.trio {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 2.2vw, 24px);
+}
+.w {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.22s ease;
+}
+.w:hover { transform: translateY(-4px); }
+.w1 { flex: 26; }
+.w2 { flex: 33; }
+.w3 { flex: 41; }
+
+.win {
+  background: var(--win-bg);
+  border: 1px solid rgba(148, 210, 232, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.55);
+}
+.w2 .win {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(225, 29, 105, 0.28), 0 24px 48px -14px rgba(0, 0, 0, 0.6);
+}
+.bar {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 9px 11px;
+  background: var(--win-bar);
+  border-bottom: 1px solid rgba(148, 210, 232, 0.14);
+}
+.bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+.bar i:nth-child(1) { background: #fb7185; }
+.bar i:nth-child(2) { background: #fbbf24; }
+.bar i:nth-child(3) { background: #34d399; }
+.bar b { flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); margin-left: 8px; }
+
+.pg { padding: 12px; display: grid; gap: 8px; }
+.k { height: 10px; border-radius: 4px; background: var(--win-blk); }
+.k.s { height: 7px; background: var(--win-blk2); }
+.img { border-radius: 8px; background: linear-gradient(135deg, #275d77, #163b4e); }
+.wa-pill { height: 16px; width: 56%; border-radius: 999px; background: #22c55e; }
+.nav-m { display: flex; gap: 5px; }
+.nav-m span { flex: 1; height: 7px; border-radius: 3px; background: var(--win-blk2); }
+.nav-m span:first-child { background: var(--accent); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal span { aspect-ratio: 1; border-radius: 4px; background: var(--win-blk2); }
+.cal span.on { background: var(--accent); }
+.cal span.x { background: var(--win-blk); }
+
+.lbl { font-size: 13px; color: #9ec0d0; line-height: 1.35; }
+.lbl b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 16px; color: #fff; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- PLANS ---------- */
+.section-head { margin-bottom: 30px; }
+.section-head .lead { font-size: 17px; color: var(--muted); max-width: 60ch; }
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.plan {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+}
+.plan:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.plan.hi {
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-hi);
+}
+.plan-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 28px; margin-bottom: 8px; }
+.plan-kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+.price {
+  font-size: clamp(34px, 3.8vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 14px 0 6px;
+  white-space: nowrap;
+}
+.price small { font-size: 15px; font-weight: 500; color: var(--muted); margin-right: 4px; }
+.mens { color: var(--muted); font-size: 14px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.mens b { color: var(--ink); white-space: nowrap; }
+
+.plan ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; font-size: 14.5px; }
+.plan li { padding-left: 26px; position: relative; }
+.plan li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+.plan li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 9px;
+  width: 8px;
+  height: 4.5px;
+  border-left: 2px solid var(--accent-ink);
+  border-bottom: 2px solid var(--accent-ink);
+  transform: rotate(-45deg);
+}
+
+.plan-cta { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.plan-cta .btn-primary, .plan-cta .btn-outline { width: 100%; }
+.for {
+  font-size: 13.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  line-height: 1.45;
+}
+
+.alt {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+.alt .price { font-size: 32px; margin: 0; color: var(--accent-ink); }
+.alt p { margin: 0; flex: 1 1 300px; font-size: 15px; }
+
+/* ---------- TABLE ---------- */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 600px; }
+th, td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--surface-2); }
+thead th {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  background: var(--surface-2);
+  padding: 16px;
+}
+thead th.hi { color: var(--accent-ink); }
+td.c, th.c { text-align: center; }
+.badge-yes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 13px;
+}
+.badge-no { color: var(--muted); opacity: 0.6; font-weight: 500; }
+
+/* ---------- STEPS ---------- */
+.band-alt { background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+.step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  background: var(--surface-2);
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.step:first-child .step-num { background: var(--accent); color: #fff; }
+.step h3 { font-size: 18px; margin-bottom: 8px; }
+.step p { font-size: 14.5px; color: var(--muted); margin: 0; }
+
+/* ---------- INFO BOXES ---------- */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+.box h3 { margin-bottom: 12px; }
+.box ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--muted); font-size: 15px; }
+.box li strong { color: var(--ink); }
+
+/* ---------- FAQ ---------- */
+.faq-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+details { border-bottom: 1px solid var(--line); padding: 18px 22px; }
+details:last-child { border-bottom: 0; }
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16.5px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--accent-ink);
+  line-height: 1;
+  transition: transform 0.2s;
+}
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 12px 0 0; color: var(--muted); font-size: 15px; max-width: 72ch; }
+
+/* ---------- FOOTER ---------- */
+.foot {
+  background: var(--hero-bg);
+  color: #edf6fa;
+  border-top: 1px solid var(--hero-border);
+}
+.foot-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.foot h2 { color: #fff; max-width: 22ch; }
+.foot p { color: #a5c5d4; max-width: 52ch; margin-bottom: 20px; }
+.foot-right { text-align: right; }
+.sig { font-size: 22px; font-weight: 700; color: #fff; }
+.sig span { color: #ff6ea5; }
+.small { font-size: 13px; color: var(--muted); }
+.foot .small { color: #96b8c9; margin-top: 4px; }
+
+/* ---------- CUSTOMIZER MODAL ---------- */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0;
+  width: min(520px, calc(100vw - 28px));
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+}
+dialog::backdrop { background: rgba(4, 16, 24, 0.65); backdrop-filter: blur(4px); }
+.modal-body { padding: 22px; display: grid; gap: 14px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.modal-head h3 { font-size: 19px; }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: grid; gap: 5px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.field input {
+  font: 15px "Inter", sans-serif;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 6px; }
+.modal-note { font-size: 12.5px; color: var(--muted); background: var(--surface-2); padding: 10px 12px; border-radius: 10px; }
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0a1f2c;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  display: none;
+  z-index: 30;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .plans { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-right { text-align: left; }
+}
+@media (max-width: 620px) {
+  .two, .steps, .modal-grid { grid-template-columns: 1fr; }
+  .trio { gap: 8px; }
+  .lbl { font-size: 12px; }
+  .lbl b { font-size: 14px; }
+  .lbl em { display: none; }
+  .pg { padding: 8px; gap: 5px; }
+  .bar { padding: 6px 8px; }
+}
+
+/* ---------- PRINT / PDF ---------- */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #0a1f2c !important; }
+  .band { padding: 24px 28px; }
+  .plans { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .plan, .step, .box, .alt, .table-card, .faq-list { box-shadow: none !important; }
+  .hero, .foot, .band-alt, .tag, .badge-yes, .step-num, .win, .bar, .img, .wa-pill, .cal span {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  details p { display: block !important; }
+  summary::after { display: none; }
+  section, .plan, .box { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-wrap">
+        <div class="brand"><span class="dot"></span><span id="uiMarca">Seu Nome</span> <span style="color:#ff6ea5">·</span> <span id="uiSubmarca">Webdesign</span></div>
+        <div class="where" id="uiWhere">Sites para empresas de Sua Cidade (UF)</div>
+      </div>
+      <div class="top-actions no-print">
+        <button class="ghost-btn" id="btnCustomize" title="Personalizar nome, cidade, WhatsApp e cliente">⚙ Personalizar</button>
+        <button class="ghost-btn" id="btnPrint" title="Salvar proposta em PDF">⬇ Salvar PDF</button>
+        <button class="ghost-btn" id="btnTheme" title="Alternar tema claro/escuro">☾ Tema</button>
+      </div>
+    </div>
+
+    <div class="hero-eyebrow" id="uiEyebrow">Proposta comercial personalizada</div>
+    <h1 id="uiHeadline">Proposta de site para a sua empresa</h1>
+    <p class="hero-lead">Primeiro você vê um modelo exclusivo do seu site, sem custo. Gostou? Escolhe um dos três pacotes abaixo e eu deixo tudo pronto, rápido e no ar.</p>
+
+    <div class="hero-cta-row no-print">
+      <a href="#pacotes" class="btn-primary">Ver pacotes e valores</a>
+      <a href="#como-funciona" class="btn-outline">Como funciona o processo</a>
+    </div>
+
+    <div class="trio" aria-label="Comparação visual dos três tipos de site">
+      <a href="#pkg-landing" class="w w1">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><b></b></div>
+          <div class="pg">
+            <div class="img" style="height:48px"></div>
+            <div class="k" style="width:78%"></div>
+            <div class="k s"></div>
+            <div class="k s" style="width:68%"></div>
+            <div class="wa-pill"></div>
+          </div>
+        </div>
+        <div class="lbl"><b>Landing page</b><em>1 página focada em conversão</em></div>
+      </a>
+
+      <a href="#pkg-completo" class="w w2">
+        <span class="tag" style="align-self:flex-start">Mais escolhido</span>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><b></b></div>
+          <div class="pg">
+            <div class="nav-m"><span></span><span></span><span></span><span></span></div>
+            <div class="img" style="height:60px"></div>
+            <div class="k" style="width:72%"></div>
+            <div class="row2"><div class="img" style="height:32px"></div><div class="img" style="height:32px"></div></div>
+            <div class="k s"></div>
+            <div class="wa-pill"></div>
+          </div>
+        </div>
+        <div class="lbl"><b>Site completo</b><em>várias páginas + Google</em></div>
+      </a>
+
+      <a href="#pkg-sistema" class="w w3">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><b></b></div>
+          <div class="pg">
+            <div class="nav-m"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="row2">
+              <div style="display:grid;gap:6px">
+                <div class="k" style="width:85%"></div>
+                <div class="k s"></div>
+                <div class="k s" style="width:62%"></div>
+                <div class="img" style="height:42px"></div>
+              </div>
+              <div class="cal">
+                <span class="x"></span><span></span><span></span><span class="x"></span><span></span><span></span><span></span>
+                <span></span><span class="on"></span><span></span><span></span><span class="x"></span><span></span><span></span>
+                <span></span><span></span><span></span><span class="on"></span><span></span><span></span><span class="x"></span>
+              </div>
+            </div>
+            <div class="k s"></div>
+            <div class="wa-pill" style="width:42%"></div>
+          </div>
+        </div>
+        <div class="lbl"><b>Site com sistema</b><em>agenda, catálogo ou pedidos</em></div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="pacotes">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Três pacotes, do essencial ao sob medida</h2>
+      <p class="lead">Todos funcionam perfeitamente no celular, carregam rápido, têm botão direto para o WhatsApp e saem otimizados para aparecer no Google.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan" id="pkg-landing">
+        <div class="plan-top"><span class="plan-kicker">Essencial</span></div>
+        <h3>Landing page</h3>
+        <div class="price" id="pLanding">R$ 997</div>
+        <div class="mens">+ <b id="mLanding">R$ 79/mês</b> de hospedagem e suporte</div>
+        <ul>
+          <li>1 página completa com seus serviços, fotos e diferenciais</li>
+          <li>Botão de WhatsApp sempre visível para gerar contatos</li>
+          <li>Mapa interativo, horários e endereço</li>
+          <li>Domínio próprio (suaempresa.com.br)</li>
+          <li>Configuração do Google Meu Negócio</li>
+          <li>No ar em <span id="tLanding">até 7 dias úteis</span></li>
+        </ul>
+        <div class="plan-cta">
+          <button class="btn-outline no-print" onclick="escolherPacote('Landing page')">Escolher Landing page</button>
+          <div class="for">Ideal para oficinas, salões, barbearias, lojas e prestadores de serviço.</div>
+        </div>
+      </article>
+
+      <article class="plan hi" id="pkg-completo">
+        <div class="plan-top">
+          <span class="plan-kicker">Profissional</span>
+          <span class="tag">Mais escolhido</span>
+        </div>
+        <h3>Site completo</h3>
+        <div class="price" id="pCompleto">R$ 2.497</div>
+        <div class="mens">+ <b id="mCompleto">R$ 99/mês</b> de hospedagem e suporte</div>
+        <ul>
+          <li>Até 6 páginas: início, sobre, serviços, galeria, contato e extra</li>
+          <li>Página dedicada para cada serviço principal (mais força no Google)</li>
+          <li>Formulário de orçamento e botão de WhatsApp</li>
+          <li>Galeria de fotos, portfólio e avaliações de clientes</li>
+          <li>Domínio próprio e Google Meu Negócio otimizado</li>
+          <li>No ar em <span id="tCompleto">até 15 dias úteis</span></li>
+        </ul>
+        <div class="plan-cta">
+          <button class="btn-primary no-print" onclick="escolherPacote('Site completo')">Escolher Site completo</button>
+          <div class="for">Ideal para clínicas, escritórios de advocacia e contabilidade, construtoras e empresas com vários serviços.</div>
+        </div>
+      </article>
+
+      <article class="plan" id="pkg-sistema">
+        <div class="plan-top"><span class="plan-kicker">Sob medida</span></div>
+        <h3>Site com sistema</h3>
+        <div class="price"><small>a partir de</small><span id="pSistema">R$ 4.497</span></div>
+        <div class="mens">+ <b id="mSistema">R$ 199/mês</b> de servidor na nuvem e suporte</div>
+        <ul>
+          <li>Tudo o que está incluso no Site completo</li>
+          <li>Sistema sob medida: agendamento online, catálogo, cardápio ou área do cliente</li>
+          <li>Painel administrativo para você atualizar preços, horários e produtos</li>
+          <li>Notificação de novos pedidos ou agendamentos no WhatsApp ou e-mail</li>
+          <li>Servidor dedicado na nuvem com backup automático</li>
+          <li>Prazo combinado conforme escopo (<span id="tSistema">20 a 30 dias úteis</span>)</li>
+        </ul>
+        <div class="plan-cta">
+          <button class="btn-outline no-print" onclick="escolherPacote('Site com sistema')">Escolher Site com sistema</button>
+          <div class="for">Ideal para clínicas, pet shops, restaurantes, imobiliárias, revendas de veículos e lojas.</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="alt">
+      <div class="price"><span id="pSemEntrada">R$ 149</span><small>/mês</small></div>
+      <p><b>Prefere começar sem entrada?</b> A landing page sai por <span id="pSemEntradaTxt">R$ 149</span> por mês, com hospedagem e suporte inclusos, no plano de <span id="pSemEntradaMeses">12</span> meses.</p>
+      <button class="btn-outline no-print" onclick="escolherPacote('Landing page sem entrada')">Quero essa opção</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Comparação lado a lado</h2>
+    </div>
+    <div class="table-card">
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th class="c">Landing page</th>
+              <th class="c hi">Site completo</th>
+              <th class="c">Site com sistema</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Quantidade de páginas</td><td class="c">1</td><td class="c">até 6</td><td class="c">sob medida</td></tr>
+            <tr><td>Design responsivo (celular e computador)</td><td class="c"><span class="badge-yes">Sim</span></td><td class="c"><span class="badge-yes">Sim</span></td><td class="c"><span class="badge-yes">Sim</span></td></tr>
+            <tr><td>Botão direto para WhatsApp</td><td class="c"><span class="badge-yes">Sim</span></td><td class="c"><span class="badge-yes">Sim</span></td><td class="c"><span class="badge-yes">Sim</span></td></tr>
+            <tr><td>Domínio próprio no seu nome</td><td class="c"><span class="badge-yes">Sim</span></td><td class="c"><span class="badge-yes">Sim</span></td><td class="c"><span class="badge-yes">Sim</span></td></tr>
+            <tr><td>Página individual para cada serviço</td><td class="c"><span class="badge-no">—</span></td><td class="c"><span class="badge-yes">Sim</span></td><td class="c"><span class="badge-yes">Sim</span></td></tr>
+            <tr><td>Galeria de fotos e formulário</td><td class="c"><span class="badge-no">—</span></td><td class="c"><span class="badge-yes">Sim</span></td><td class="c"><span class="badge-yes">Sim</span></td></tr>
+            <tr><td>Agenda, catálogo ou pedidos online</td><td class="c"><span class="badge-no">—</span></td><td class="c"><span class="badge-no">—</span></td><td class="c"><span class="badge-yes">Sim</span></td></tr>
+            <tr><td>Painel para você editar sozinho</td><td class="c"><span class="badge-no">—</span></td><td class="c"><span class="badge-no">—</span></td><td class="c"><span class="badge-yes">Sim</span></td></tr>
+            <tr><td>Rodadas de ajuste antes de publicar</td><td class="c">2</td><td class="c">3</td><td class="c">3</td></tr>
+            <tr><td>Prazo médio de entrega</td><td class="c" id="tblTLanding">até 7 dias úteis</td><td class="c" id="tblTCompleto">até 15 dias úteis</td><td class="c" id="tblTSistema">20 a 30 dias úteis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="como-funciona">
+  <div class="wrap">
+    <h2>Como funciona, passo a passo</h2>
+    <p class="small">Processo simples, transparente e sem surpresas. Os prazos passam a contar após o envio dos textos e fotos.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Modelo grátis</h3>
+        <p>Monto um modelo visual de como ficaria o site da sua empresa e te envio para avaliar. Sem custo e sem compromisso.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Você escolhe</h3>
+        <p>Gostou do resultado? Escolhe o pacote ideal e faz 50% de entrada para iniciarmos a produção.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Construção e ajustes</h3>
+        <p>Você envia logo, fotos e detalhes (ou eu ajudo a preparar). Acompanha tudo e solicita os ajustes necessários.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Site no ar</h3>
+        <p>Aprovou a versão final? Quita os outros 50% e publicamos o site oficial no seu domínio próprio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div class="box">
+      <h3>O que a mensalidade cobre</h3>
+      <ul>
+        <li><strong>Hospedagem rápida</strong> e renovação anual do domínio</li>
+        <li><strong>Certificado de segurança (HTTPS)</strong> sempre ativo</li>
+        <li><strong>Backup periódico</strong> e atualizações técnicas</li>
+        <li><strong>Até 2 ajustes pequenos por mês</strong> (trocar foto, preço, horário ou texto)</li>
+        <li><strong>Suporte direto no WhatsApp</strong> em horário comercial</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Formas de pagamento</h3>
+      <ul>
+        <li><strong>Pix:</strong> 50% na aprovação e 50% na entrega</li>
+        <li><strong>Cartão de crédito:</strong> parcelado com a taxa da operadora</li>
+        <li><strong>Mensalidade:</strong> por Pix ou boleto, todo mês</li>
+        <li><strong>Sem fidelidade</strong> na mensalidade dos pacotes pagos à vista</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Dúvidas comuns</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>O site e o domínio ficam no meu nome?</summary>
+        <p>Sim. O domínio é registrado no nome da sua empresa. Se um dia decidir encerrar ou mudar de fornecedor, o domínio continua seu e você recebe os arquivos do site.</p>
+      </details>
+      <details>
+        <summary>Vou aparecer em primeiro no Google?</summary>
+        <p>Ninguém pode garantir a primeira posição fixa, pois o algoritmo é do Google. O site já sai estruturado com boas práticas de SEO local, velocidade e integração com o Google Meu Negócio — o que aumenta muito a chance de clientes da sua região encontrarem você.</p>
+      </details>
+      <details>
+        <summary>Não tenho fotos nem textos prontos. E agora?</summary>
+        <p>Sem problema. Eu redijo os textos a partir de uma conversa rápida com você e aproveito fotos do seu Instagram/Google ou imagens profissionais licenciadas. Nada vai ao ar sem a sua aprovação.</p>
+      </details>
+      <details>
+        <summary>E se eu quiser adicionar recursos novos depois?</summary>
+        <p>Pequenas atualizações já fazem parte da mensalidade. Expansões maiores — como páginas novas, novas integrações ou sistemas — são orçadas separadamente antes de qualquer execução.</p>
+      </details>
+      <details>
+        <summary>Já tenho Instagram. Por que investir em um site?</summary>
+        <p>No Instagram o cliente precisa seguir, procurar informações nos destaques e mandar mensagem para tirar dúvidas básicas. No site, quem busca no Google encontra você na hora, vê serviços, fotos e avaliações em um só lugar e chama no WhatsApp com um clique.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap foot-inner">
+    <div>
+      <h2>Escolheu o pacote? É só me chamar no WhatsApp.</h2>
+      <p>Me diga qual opção faz mais sentido para a sua empresa e já começamos pelo modelo gratuito. Se tiver qualquer dúvida, conversamos sem compromisso.</p>
+      <button class="btn-wa no-print" id="btnFooterWa" onclick="escolherPacote('')">Falar no WhatsApp</button>
+    </div>
+    <div class="foot-right">
+      <div class="sig"><span id="uiFootMarca" style="color:#fff">Seu Nome</span> <span>·</span> <span id="uiFootSub" style="color:#fff">Webdesign</span></div>
+      <div class="small" id="uiFootMeta">Sua Cidade (UF) · Proposta válida por 15 dias</div>
+      <div class="small" id="uiFootInsta"></div>
+    </div>
+  </div>
+</footer>
+
+<dialog id="cfgDlg" class="no-print">
+  <form method="dialog" class="modal-body" id="cfgForm">
+    <div class="modal-head">
+      <h3>Personalizar proposta</h3>
+      <button type="button" class="btn-outline" style="padding:6px 10px;font-size:13px" onclick="document.getElementById('cfgDlg').close()">Fechar</button>
+    </div>
+    <div class="modal-note">
+      As alterações ficam salvas neste navegador. Para publicar fixo para outras pessoas, edite também o arquivo <b>proposta/config.js</b> ou gere um link personalizado abaixo.
+    </div>
+    <div class="modal-grid">
+      <label class="field">Seu nome / marca<input id="fMarca" placeholder="Ex.: João Silva"></label>
+      <label class="field">Subtítulo<input id="fSub" placeholder="Ex.: Webdesign"></label>
+      <label class="field">Cidade<input id="fCidade" placeholder="Ex.: Campinas"></label>
+      <label class="field">UF<input id="fUf" placeholder="Ex.: SP" maxlength="2"></label>
+      <label class="field">WhatsApp (DDI+DDD+núm)<input id="fWa" placeholder="Ex.: 5519999999999"></label>
+      <label class="field">Instagram (opcional)<input id="fInsta" placeholder="Ex.: @joaowebdesign"></label>
+    </div>
+    <label class="field">Nome do cliente (opcional — personaliza o título)<input id="fCliente" placeholder="Ex.: Clínica Sorriso"></label>
+    <div class="modal-grid">
+      <label class="field">Landing page<input id="fP1" placeholder="R$ 997"></label>
+      <label class="field">Mensalidade Landing<input id="fM1" placeholder="R$ 79/mês"></label>
+      <label class="field">Site completo<input id="fP2" placeholder="R$ 2.497"></label>
+      <label class="field">Mensalidade Completo<input id="fM2" placeholder="R$ 99/mês"></label>
+      <label class="field">Site com sistema<input id="fP3" placeholder="R$ 4.497"></label>
+      <label class="field">Mensalidade Sistema<input id="fM3" placeholder="R$ 199/mês"></label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-outline" id="btnCopyLink">Copiar link para cliente</button>
+      <button type="submit" class="btn-primary" id="btnSaveCfg">Salvar e aplicar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'proposta_webdesign_cfg_v2';
+const DEFAULT_CFG = window.PROPOSTA_CONFIG || {
+  marca: 'Seu Nome', submarca: 'Webdesign', cidade: 'Sua Cidade', uf: 'UF',
+  whatsapp: '', instagram: '', validadeDias: 15,
+  pacotes: {
+    landing: { preco: 'R$ 997', mensalidade: 'R$ 79/mês', prazo: 'até 7 dias úteis' },
+    completo: { preco: 'R$ 2.497', mensalidade: 'R$ 99/mês', prazo: 'até 15 dias úteis' },
+    sistema: { preco: 'R$ 4.497', mensalidade: 'R$ 199/mês', prazo: '20 a 30 dias úteis' },
+    semEntrada: { preco: 'R$ 149', meses: 12 }
+  }
+};
+
+function mergeCfg() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
+  const params = new URLSearchParams(location.search);
+  const c = {
+    ...DEFAULT_CFG,
+    ...saved,
+    pacotes: {
+      landing: { ...DEFAULT_CFG.pacotes.landing, ...(saved.pacotes?.landing || {}) },
+      completo: { ...DEFAULT_CFG.pacotes.completo, ...(saved.pacotes?.completo || {}) },
+      sistema: { ...DEFAULT_CFG.pacotes.sistema, ...(saved.pacotes?.sistema || {}) },
+      semEntrada: { ...DEFAULT_CFG.pacotes.semEntrada, ...(saved.pacotes?.semEntrada || {}) }
+    }
+  };
+  if (params.get('marca')) c.marca = params.get('marca');
+  if (params.get('sub')) c.submarca = params.get('sub');
+  if (params.get('cidade')) c.cidade = params.get('cidade');
+  if (params.get('uf')) c.uf = params.get('uf');
+  if (params.get('wa')) c.whatsapp = params.get('wa');
+  c.cliente = params.get('cliente') || saved.cliente || '';
+  return c;
+}
+
+let CFG = mergeCfg();
+
+function notify(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(notify._t);
+  notify._t = setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+
+function applyCfg() {
+  const localTxt = CFG.uf ? `${CFG.cidade} (${CFG.uf.toUpperCase()})` : CFG.cidade;
+  document.title = `Proposta ${CFG.marca} ${CFG.submarca}`.trim();
+  document.getElementById('uiMarca').textContent = CFG.marca;
+  document.getElementById('uiSubmarca').textContent = CFG.submarca;
+  document.getElementById('uiWhere').textContent = `Sites para empresas de ${localTxt}`;
+  document.getElementById('uiFootMarca').textContent = CFG.marca;
+  document.getElementById('uiFootSub').textContent = CFG.submarca;
+  document.getElementById('uiFootMeta').textContent = `${localTxt} · Proposta válida por ${CFG.validadeDias || 15} dias`;
+  document.getElementById('uiFootInsta').textContent = CFG.instagram ? `Instagram: ${CFG.instagram}` : '';
+
+  if (CFG.cliente) {
+    document.getElementById('uiEyebrow').textContent = `Proposta exclusiva para ${CFG.cliente}`;
+    document.getElementById('uiHeadline').textContent = `Proposta de site para ${CFG.cliente}`;
+  } else {
+    document.getElementById('uiEyebrow').textContent = 'Proposta comercial personalizada';
+    document.getElementById('uiHeadline').textContent = 'Proposta de site para a sua empresa';
+  }
+
+  const pk = CFG.pacotes;
+  document.getElementById('pLanding').textContent = pk.landing.preco;
+  document.getElementById('mLanding').textContent = pk.landing.mensalidade;
+  document.getElementById('tLanding').textContent = pk.landing.prazo;
+  document.getElementById('tblTLanding').textContent = pk.landing.prazo;
+
+  document.getElementById('pCompleto').textContent = pk.completo.preco;
+  document.getElementById('mCompleto').textContent = pk.completo.mensalidade;
+  document.getElementById('tCompleto').textContent = pk.completo.prazo;
+  document.getElementById('tblTCompleto').textContent = pk.completo.prazo;
+
+  document.getElementById('pSistema').textContent = pk.sistema.preco;
+  document.getElementById('mSistema').textContent = pk.sistema.mensalidade;
+  document.getElementById('tSistema').textContent = pk.sistema.prazo;
+  document.getElementById('tblTSistema').textContent = pk.sistema.prazo;
+
+  document.getElementById('pSemEntrada').textContent = pk.semEntrada.preco;
+  document.getElementById('pSemEntradaTxt').textContent = pk.semEntrada.preco;
+  document.getElementById('pSemEntradaMeses').textContent = pk.semEntrada.meses;
+
+  // Esconde botão Personalizar quando enviado com ?cliente= para o cliente final
+  const isClientLink = new URLSearchParams(location.search).has('cliente');
+  document.getElementById('btnCustomize').style.display = isClientLink ? 'none' : '';
+}
+
+function escolherPacote(nome) {
+  const num = String(CFG.whatsapp || '').replace(/\D/g, '');
+  const clienteTxt = CFG.cliente ? ` para ${CFG.cliente}` : '';
+  const msg = nome
+    ? `Oi ${CFG.marca}! Vi a proposta${clienteTxt} e tenho interesse no pacote "${nome}". Podemos conversar?`
+    : `Oi ${CFG.marca}! Vi a proposta de site${clienteTxt} e gostaria de conversar.`;
+  if (num.length >= 10) {
+    window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  } else {
+    navigator.clipboard?.writeText(msg).catch(() => {});
+    notify('Configure seu número de WhatsApp em "Personalizar" ou em proposta/config.js.');
+  }
+}
+
+// Tema
+const savedTheme = localStorage.getItem('proposta_theme');
+if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+document.getElementById('btnTheme').onclick = () => {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'light' : 'dark';
+  localStorage.setItem('proposta_theme', isDark ? 'light' : 'dark');
+};
+
+document.getElementById('btnPrint').onclick = () => window.print();
+
+const dlg = document.getElementById('cfgDlg');
+document.getElementById('btnCustomize').onclick = () => {
+  document.getElementById('fMarca').value = CFG.marca;
+  document.getElementById('fSub').value = CFG.submarca;
+  document.getElementById('fCidade').value = CFG.cidade;
+  document.getElementById('fUf').value = CFG.uf;
+  document.getElementById('fWa').value = CFG.whatsapp;
+  document.getElementById('fInsta').value = CFG.instagram || '';
+  document.getElementById('fCliente').value = CFG.cliente || '';
+  document.getElementById('fP1').value = CFG.pacotes.landing.preco;
+  document.getElementById('fM1').value = CFG.pacotes.landing.mensalidade;
+  document.getElementById('fP2').value = CFG.pacotes.completo.preco;
+  document.getElementById('fM2').value = CFG.pacotes.completo.mensalidade;
+  document.getElementById('fP3').value = CFG.pacotes.sistema.preco;
+  document.getElementById('fM3').value = CFG.pacotes.sistema.mensalidade;
+  dlg.showModal();
+};
+
+function readFormToCfg() {
+  CFG.marca = document.getElementById('fMarca').value.trim() || 'Seu Nome';
+  CFG.submarca = document.getElementById('fSub').value.trim() || 'Webdesign';
+  CFG.cidade = document.getElementById('fCidade').value.trim() || 'Sua Cidade';
+  CFG.uf = document.getElementById('fUf').value.trim().toUpperCase();
+  CFG.whatsapp = document.getElementById('fWa').value.replace(/\D/g, '');
+  CFG.instagram = document.getElementById('fInsta').value.trim();
+  CFG.cliente = document.getElementById('fCliente').value.trim();
+  CFG.pacotes.landing.preco = document.getElementById('fP1').value.trim() || 'R$ 997';
+  CFG.pacotes.landing.mensalidade = document.getElementById('fM1').value.trim() || 'R$ 79/mês';
+  CFG.pacotes.completo.preco = document.getElementById('fP2').value.trim() || 'R$ 2.497';
+  CFG.pacotes.completo.mensalidade = document.getElementById('fM2').value.trim() || 'R$ 99/mês';
+  CFG.pacotes.sistema.preco = document.getElementById('fP3').value.trim() || 'R$ 4.497';
+  CFG.pacotes.sistema.mensalidade = document.getElementById('fM3').value.trim() || 'R$ 199/mês';
+}
+
+document.getElementById('cfgForm').onsubmit = e => {
+  e.preventDefault();
+  readFormToCfg();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(CFG));
+  applyCfg();
+  dlg.close();
+  notify('Proposta personalizada salva!');
+};
+
+document.getElementById('btnCopyLink').onclick = () => {
+  readFormToCfg();
+  const u = new URL(location.href.split('?')[0]);
+  u.searchParams.set('marca', CFG.marca);
+  u.searchParams.set('sub', CFG.submarca);
+  u.searchParams.set('cidade', CFG.cidade);
+  if (CFG.uf) u.searchParams.set('uf', CFG.uf);
+  if (CFG.whatsapp) u.searchParams.set('wa', CFG.whatsapp);
+  u.searchParams.set('cliente', CFG.cliente || 'Sua Empresa');
+  navigator.clipboard?.writeText(u.toString()).then(
+    () => notify('Link personalizado copiado!'),
+    () => prompt('Copie o link abaixo:', u.toString())
+  );
+};
+
+applyCfg();
+</script>
+</body>
+</html>

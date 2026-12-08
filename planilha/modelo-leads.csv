@@ -1,0 +1,13 @@
+﻿Prioridade;Nicho;Empresa;Categoria (Maps);Nota;Avaliações;Situação do site;Site / link atual;Telefone;Endereço;O que oferecer;Status contato;Observações
+A - Quente;Oficina mecânica;Auto Mecânica Horizonte (Exemplo);Oficina mecânica;4.9;142;Sem site;;(11) 99999-0101;Av. Brasil, 450 - Centro;Landing page + agendamento de revisão;;
+A - Quente;Clínica médica;Clínica Vida Plena (Exemplo);Clínica médica;4.8;215;Só rede social / link;https://instagram.com/clinicavidaplena_exemplo;(11) 99999-0102;Rua das Flores, 128 - Centro;Site com agendamento online e páginas por especialidade;;
+A - Quente;Dentista;Odonto Sorriso Prime (Exemplo);Dentista;5.0;96;Sem site;;(11) 99999-0103;Av. Central, 880 - Sala 4;Site com agendamento online e página por tratamento;;
+A - Quente;Ar-condicionado / Refrigeração;ClimaFrio Refrigeração (Exemplo);Ar-condicionado;4.9;84;Sem site;;(11) 99999-0104;Rua Rio Branco, 310;Landing page + agendamento de instalação/limpeza;;
+A - Quente;Pet shop;Pet & Companhia Banho e Tosa (Exemplo);Pet shop;4.8;118;Só rede social / link;https://instagram.com/petcompanhia_exemplo;(11) 99999-0105;Av. Paulista, 212;Site com agendamento de banho e tosa + catálogo;;
+A - Quente;Clínica de estética;Espaço Bela Pele Estética (Exemplo);Clínica de estética;4.9;77;Só rede social / link;https://linktr.ee/belapele_exemplo;(11) 99999-0106;Rua Sete de Setembro, 515;Landing page por procedimento + agendamento online;;
+A - Quente;Material de construção;Depósito Constrular (Exemplo);Material de construção;4.7;163;Sem site;;(11) 99999-0107;Av. das Indústrias, 1020;Catálogo online / orçamento pelo WhatsApp;;
+C - Upgrade;Imobiliária;Imobiliária Casa Nova (Exemplo);Imobiliária;4.7;190;Tem site;https://exemplo-imobiliaria.com.br;(11) 99999-0108;Av. Independência, 740;Portal de imóveis com busca e painel de cadastro;;
+C - Upgrade;Revenda de veículos;Prime Multimarcas Veículos (Exemplo);Revenda de veículos;4.6;134;Tem site;https://exemplo-veiculos.com.br;(11) 99999-0109;Av. dos Estados, 1500;Site de estoque com painel para cadastrar veículos;;
+C - Upgrade;Restaurante;Pizzaria Forno & Lenha (Exemplo);Pizzaria;4.8;310;Tem site;https://exemplo-pizzaria.com.br;(11) 99999-0110;Rua XV de Novembro, 95;Cardápio digital + pedido online próprio (sem taxa de app);;
+B - Morno;Barbearia;Barbearia Clássica (Exemplo);Barbearia;4.9;22;Sem site;;(11) 99999-0111;Rua São José, 64;Landing page + agendamento online / plano de assinatura;;
+A - Quente;Advocacia;Silva & Mendes Advocacia (Exemplo);Advogado;5.0;61;Sem site;;(11) 99999-0112;Ed. Comercial Centro, Sala 302;Site institucional por área de atuação;;

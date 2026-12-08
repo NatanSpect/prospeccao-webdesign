@@ -1,0 +1,9 @@
+# Nunca suba listas reais de leads ou backups pessoais!
+*leads_reais*
+*backup-prospeccao*.json
+leads_prontos.json
+*.env
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

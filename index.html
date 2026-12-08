@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de Prospecção Local — Webdesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #071b26;
+  --card: #0d2a3a;
+  --line: rgba(148, 210, 232, 0.18);
+  --ink: #edf6fa;
+  --muted: #9ec0d0;
+  --accent: #e11d69;
+  --green: #16a34a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(800px 420px at 85% -10%, rgba(225, 29, 105, 0.22), transparent 60%),
+    radial-gradient(640px 380px at 10% 10%, rgba(56, 189, 248, 0.16), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 "Inter", system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+}
+main { max-width: 920px; width: 100%; }
+.badge {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ff7eb0;
+  background: rgba(225, 29, 105, 0.14);
+  border: 1px solid rgba(255, 110, 165, 0.28);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+}
+.lead { color: var(--muted); max-width: 58ch; margin: 0 0 34px; font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(255, 110, 165, 0.5); box-shadow: 0 20px 44px -16px rgba(0,0,0,0.5); }
+.card h2 { font-family: "Space Grotesk", sans-serif; font-size: 22px; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.cta {
+  margin-top: auto;
+  padding-top: 12px;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: #ff7eb0;
+}
+.card.green .cta { color: #4ade80; }
+.foot {
+  margin-top: 28px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.foot a { color: #bae6fd; text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">Kit Completo · Pronto para qualquer cidade</span>
+  <h1>Prospecção Local para Webdesign</h1>
+  <p class="lead">Tudo o que você precisa para prospectar empresas locais no WhatsApp com cadência organizada, sem robôs de spam, e enviar uma proposta comercial profissional.</p>
+
+  <div class="grid">
+    <a class="card green" href="painel/index.html">
+      <h2>Painel de Prospecção</h2>
+      <p>Fila diária inteligente por nicho, mensagens personalizadas prontas para WhatsApp, retomadas automáticas, fluxo de recepção, reuniões no Google Agenda e rotas de visitas no Maps.</p>
+      <div class="cta">Abrir painel →</div>
+    </a>
+
+    <a class="card" href="proposta/index.html">
+      <h2>Site da Proposta Comercial</h2>
+      <p>Página moderna com os 3 pacotes (Landing page, Site completo e Site com sistema), comparação lado a lado, personalização por cliente via URL, botão de WhatsApp e exportação em PDF.</p>
+      <div class="cta">Abrir proposta →</div>
+    </a>
+  </div>
+
+  <div class="foot">
+    <span>Planilhas modelo:</span>
+    <a href="planilha/modelo-leads.xlsx" download>Excel (.xlsx)</a>
+    <span>·</span>
+    <a href="planilha/modelo-leads.csv" download>CSV (.csv)</a>
+    <span>·</span>
+    <span>100% privado: seus leads ficam salvos apenas no seu navegador.</span>
+  </div>
+</main>
+</body>
+</html>
